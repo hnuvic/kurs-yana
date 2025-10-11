@@ -1,0 +1,724 @@
+@font-face {
+  font-family: "Javanese Text";
+  src: url("код/fonts/Javanese Text.zip") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+}
+
+.zav {
+  text-align: center;
+  padding-top: 20px;
+}
+
+.podzav {
+  text-align: center;
+  color: #615A5A;
+  font-size: 20px;
+  margin-top: -3px;
+}
+
+.search {
+  text-align: right;
+  margin-top: -55px;
+}
+
+input {
+  font-size: 19px;
+  padding: 10px 10px 10px 5px;
+  width: 270px;
+  border: none;
+  border-bottom: 1px solid #757575;
+}
+
+input:focus {
+  outline: none;
+}
+
+.poisk {
+  width: 30px;
+  position: relative;
+  right: 37px;
+  top: 10px;
+}
+
+.avatar {
+  position: relative;
+  right: 80px;
+  top: 5px;
+}
+
+.bag {
+  position: relative;
+  right: 70px;
+  top: 8px;
+}
+
+.nav-list {
+  display: flex;
+  justify-content: center;
+  gap: 100px;
+  padding: 10px;
+}
+
+.list-item {
+  font-family: 'Forum', sans-serif;
+  font-size: 25px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: rgb(8, 8, 8);
+  text-decoration: none;
+}
+
+.hesh {
+  width: 290px;
+  height: 50px;
+  background-color: black;
+  color: #CA9618;
+  font-family: 'Kaisei Decol';
+  font-size: 23px;
+  text-align: center;
+  padding-top: 8px;
+  margin-left: 30px;
+  margin-top: -17px;
+}
+
+.baner {
+  width: 100%;
+  height: 1090px;
+  background: url(Group\ 5\ \(1\).png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-top: 20px;
+}
+
+
+section {
+  display: flex;
+  overflow-x: hidden;
+  margin-top: -5px;
+}
+
+.marquee {
+  animation: marquee 15s infinite linear;
+  font-size: sans-serif;
+  line-height: 0.8;
+  padding: 20px 0;
+  white-space: nowrap;
+  display: inline-block;
+  background-color: #BF4B44;
+}
+
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-text {
+  font-size: 30px;
+  /* Размер текста */
+  color: #78ad59;
+  /* Цвет текста */
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.marquee-text1 {
+  font-size: 30px;
+  /* Размер текста */
+  color: #ffffff;
+  /* Цвет текста */
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.baner3 {
+  width: 100%;
+  margin-top: -4.9px;
+}
+
+.baner2 {
+  width: 100%;
+}
+
+
+.footer {
+  height: 350px;
+  padding-top: 70px;
+  background-color: #3B3B3B;
+  position: relative;
+}
+
+.fot {
+  width: 100%;
+  height: 100px;
+  background-color: #252525;
+}
+
+.tg {
+  width: 70px;
+  margin-left: 460px;
+  margin-top: 10PX;
+}
+
+.footertext {
+  color: #ffffff;
+  font-family: 'Playfair Display';
+  font-size: 21px;
+  font-weight: bold;
+  margin-top: -60px;
+  margin-left: 600px;
+}
+
+.zayv1 {
+  float: right;
+  font-family: 'Jura';
+  font-size: 18px;
+  border: 1px solid #AAA5A5;
+  background: transparent;
+  margin-top: -73px;
+  margin-right: 650px;
+  color: #ffffff;
+}
+
+.zayv2 {
+  width: 150px;
+  height: 43px;
+  float: right;
+  margin-top: -73px;
+  margin-right: 502px;
+  font-family: 'Anonymous Pro';
+  font-size: 16px;
+  color: #FFFFFF;
+  border: 1px solid #AAA5A5;
+  background-color: #626060;
+}
+
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 20px;
+  margin-top: 50px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 200px;
+  margin-bottom: 20px;
+  padding: 0 15px;
+}
+
+
+.footer-section h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #FFFFFF;
+  font-family: 'Forum';
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 8px;
+}
+
+.footer-section ul li a {
+  color: #FFFFFF;
+  font-family: 'Forum';
+  text-decoration: none;
+  transition: color 0.3s;
+  font-size: 18px;
+}
+
+.footer-section ul li a:hover {
+  color: #000;
+}
+
+.footer-contact {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-contact p {
+  margin-bottom: 10px;
+  line-height: 1.5;
+  color: #FFFFFF;
+  font-family: 'Forum';
+  font-size: 18px;
+  margin-left: 120px;
+}
+
+
+.footer-contact a {
+  color: #FFFFFF;
+  font-family: 'Forum';
+  transition: color 0.3s;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: #ddd;
+  margin: 20px 0;
+}
+
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .zav {
+    text-align: center;
+    padding-top: 20px;
+  }
+
+  .podzav {
+    text-align: center;
+    color: #615A5A;
+    font-size: 20px;
+    margin-top: -3px;
+  }
+
+  .search {
+    text-align: right;
+    margin-top: -55px;
+  }
+
+  input {
+    font-size: 19px;
+    padding: 10px 10px 10px 5px;
+    width: 270px;
+    border: none;
+    border-bottom: 1px solid #757575;
+  }
+
+  input:focus {
+    outline: none;
+  }
+
+  .poisk {
+    width: 30px;
+    position: relative;
+    right: 37px;
+    top: 10px;
+  }
+
+  .avatar {
+    position: relative;
+    right: 80px;
+    top: 5px;
+    width: 35px;
+  }
+
+  .bag {
+    position: relative;
+    right: 70px;
+    top: 8px;
+    width: 44px;
+
+  }
+
+  .nav-list {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    padding: 10px;
+  }
+
+  .list-item {
+    font-family: 'Forum', sans-serif;
+    font-size: 25px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: rgb(8, 8, 8);
+    text-decoration: none;
+  }
+
+  .hesh {
+    width: 190px;
+    height: 30px;
+    background-color: black;
+    color: #CA9618;
+    font-family: 'Kaisei Decol';
+    font-size: 13px;
+    text-align: center;
+    padding-top: 8px;
+    margin-left: 30px;
+    margin-top: 1px;
+    margin-bottom: 1px;
+  }
+
+  .baner {
+    width: 100%;
+    height: 1090px;
+    background: url(Group\ 5\ \(1\).png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin-top: 20px;
+  }
+
+  .inst {
+    font-family: 'Adamina';
+    font-size: 37px;
+    color: #FFF3B0;
+    float: right;
+    margin-top: 960px;
+    margin-right: 17px;
+  }
+
+  section {
+    display: flex;
+    overflow-x: hidden;
+    margin-top: -5px;
+  }
+
+  .marquee {
+    animation: marquee 15s infinite linear;
+    font-size: sans-serif;
+    line-height: 0.8;
+    padding: 20px 0;
+    white-space: nowrap;
+    display: inline-block;
+    background-color: #BF4B44;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee-text {
+    font-size: 30px;
+    color: #78ad59;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+
+  .marquee-text1 {
+    font-size: 30px;
+    color: #ffffff;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+
+  .baner3 {
+    width: 100%;
+    margin-top: -4.9px;
+  }
+
+  .baner2 {
+    width: 100%;
+  }
+
+  .footer {
+    height: 350px;
+    padding-top: 70px;
+    background-color: #3B3B3B;
+    position: relative;
+  }
+
+  .fot {
+    width: 100%;
+    height: 100px;
+    background-color: #252525;
+  }
+
+  .tg {
+    width: 70px;
+    margin-top: 10PX;
+    margin-left: 100px;
+
+  }
+
+
+  .footertext {
+    color: #ffffff;
+    font-family: 'Playfair Display';
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: -60px;
+    margin-left: 250px;
+  }
+
+  .zayv1 {
+    float: right;
+    font-family: 'Jura';
+    font-size: 18px;
+    border: 1px solid #AAA5A5;
+    background: transparent;
+    margin-top: -73px;
+    color: #ffffff;
+    margin-right: 120px;
+  }
+
+  .zayv2 {
+    width: 150px;
+    height: 43px;
+    float: right;
+    margin-top: -73px;
+    font-family: 'Anonymous Pro';
+    font-size: 16px;
+    color: #FFFFFF;
+    border: 1px solid #AAA5A5;
+    background-color: #626060;
+    margin-right: 50px;
+
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0 20px;
+    margin-top: 50px;
+  }
+
+  .footer-section {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 20px;
+    padding: 0 15px;
+  }
+
+  .footer-section h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #FFFFFF;
+    font-family: 'Forum';
+  }
+
+  .footer-section ul {
+    list-style: none;
+  }
+
+  .footer-section ul li {
+    margin-bottom: 8px;
+  }
+
+  .footer-section ul li a {
+    color: #FFFFFF;
+    font-family: 'Forum';
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 18px;
+  }
+
+  .footer-section ul li a:hover {
+    color: #000;
+  }
+
+  .footer-contact {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .footer-contact p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+    color: #FFFFFF;
+    font-family: 'Forum';
+    font-size: 18px;
+    margin-left: 120px;
+  }
+
+  .footer-contact a {
+    color: #FFFFFF;
+    font-family: 'Forum';
+    transition: color 0.3s;
+    font-size: 18px;
+    text-decoration: none;
+  }
+
+  .footer-contact a:hover {
+    text-decoration: underline;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background-color: #ddd;
+    margin: 20px 0;
+  }
+}
+
+@media (min-width: 1279px) {
+  .footertext {
+    position: absolute;
+    right: 45%; /* Увеличенное смещение */
+    transform: translateX(-50%);
+    width: max-content;
+    margin-top: -60px;
+    font-size: 19px; /* Возвращаем исходный размер */
+  }
+
+  .tg {
+    margin-left: 25%; /* Сдвигаем иконку правее */
+  }
+
+  .zayv1 {
+    margin-right: 15%; /* Поле ввода ближе к центру */
+  }
+
+  .zayv2 {
+    margin-right: 10%; /* Кнопка соответствует иконке */
+  }
+}
+
+/* ==================== */
+/* АДАПТИВ ДЛЯ ПЛАНШЕТОВ (768px - 1023px) */
+/* ==================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .zav img {
+    width: 200px;
+  }
+
+  .podzav {
+    font-size: 18px;
+  }
+
+  .search {
+    margin-top: -50px;
+  }
+
+  input {
+    width: 160px;
+  }
+
+  .nav-list {
+    gap: 50px;
+  }
+
+  .list-item {
+    font-size: 20px;
+  }
+
+  .poisk {
+    width: 20px;
+    position: relative;
+    right: 37px;
+    top: 10px;
+  }
+
+  .avatar {
+    position: relative;
+    right: 30px;
+    top: 5px;
+    width: 25px;
+  }
+
+  .bag {
+    position: relative;
+    right: 30px;
+    top: 8px;
+    width: 35px;
+  }
+
+  .hesh {
+    width: 120px;
+    font-size: 10px;
+    height: 20px;
+    margin-top: 0.5px;
+    margin-bottom: 0.5px;
+  }
+
+  .baner {
+    height: 700px;
+  }
+
+  .marquee-text,
+  .marquee-text1 {
+    font-size: 22px;
+  }
+
+  .tg {
+    margin-left: 200px;
+    width: 50px;
+  }
+
+  .footertext {
+    margin-left: 310px;
+    font-size: 18px;
+    margin-top: -50px;
+  }
+
+  .zayv1 {
+    margin-right: 350px;
+  }
+
+  .zayv2 {
+    margin-right: 200px;
+  }
+
+  .footer-container {
+    padding: 0 15px;
+  }
+
+  .footer-contact p {
+    margin-left: 50px;
+  }
+
+  .footer{
+      height: 465px;
+  }
+
+  .fot{
+    height: 150px;
+    margin-top: -35px;
+  }
+}
+
+/* Дополнительные корректировки для горизонтальной ориентации */
+@media (max-width: 1023px) and (orientation: landscape) {
+  .baner {
+    height: 400px;
+  }
+
+  .nav-list {
+    gap: 30px;
+  }
+}

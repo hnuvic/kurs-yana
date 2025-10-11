@@ -1,0 +1,360 @@
+.zav {
+    text-align: center;
+    padding-top: 20px;
+}
+
+.podzav {
+    text-align: center;
+    color: #615A5A;
+    font-size: 20px;
+    margin-top: -3px;
+}
+
+.search {
+    text-align: right;
+    margin-top: -55px;
+}
+
+input {
+    font-size: 19px;
+    padding: 10px 10px 10px 5px;
+    width: 270px;
+    border: none;
+    border-bottom: 1px solid #757575;
+}
+
+input:focus {
+    outline: none;
+}
+
+.poisk {
+    width: 30px;
+    position: relative;
+    right: 37px;
+    top: 10px;
+}
+
+.avatar {
+    position: relative;
+    right: 80px;
+    top: 5px;
+}
+
+.bag {
+    position: relative;
+    right: 70px;
+    top: 8px;
+}
+
+.nav-list {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    padding: 10px;
+}
+
+.list-item {
+    font-family: 'Forum', sans-serif;
+    font-size: 25px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: rgb(8, 8, 8);
+    text-decoration: none;
+}
+
+.hesh {
+    width: 290px;
+    height: 50px;
+    background-color: black;
+    color: #CA9618;
+    font-family: 'Kaisei Decol';
+    font-size: 23px;
+    text-align: center;
+    padding-top: 8px;
+    margin-left: 30px;
+    margin-top: -17px;
+}
+
+.glav {
+    width: 850px;
+    height: 505px;
+    border: 2px solid #AAA5A5;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+
+section {
+    display: flex;
+    overflow-x: hidden;
+    margin-top: -5px;
+}
+
+.marquee {
+    animation: marquee 15s infinite linear;
+    font-size: sans-serif;
+    line-height: 0.8;
+    padding: 10px 0;
+    white-space: nowrap;
+    display: inline-block;
+    background-color: #BF4B44;
+}
+
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-text {
+    font-size: 20px;
+    /* Размер текста */
+    color: #78ad59;
+    /* Цвет текста */
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.marquee-text1 {
+    font-size: 20px;
+    /* Размер текста */
+    color: #ffffff;
+    /* Цвет текста */
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+
+
+.h1 {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #000;
+    font-family: 'Questrial';
+    font-size: 26px;
+    margin-left: 50px;
+}
+
+.h2 {
+    margin-left: 80px;
+    text-decoration: none;
+    color: #949494;
+    font-family: 'Questrial';
+    font-size: 26px;
+}
+
+.auth-options {
+    margin-top: 40px;
+}
+
+.create-line {
+    width: 100px;
+    border-top: 1px solid #010101;
+    margin-left: 35px;
+    margin-top: 5px;
+}
+
+.form-group {
+    margin-top: 50px;
+    text-align: center;
+}
+.form-group1 {
+    margin-bottom: 15px;
+    margin-top: 50px;
+    text-align: center;
+}
+
+input[type="text"],
+.em,
+input[type="password"],
+input[type="tel"],
+input[type="date"] {
+    width: 630px;
+    padding: 22px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: 'Questrial';
+}
+
+button {
+    margin-left: 157px;
+    width: 520px;
+    padding: 14px;
+    background-color: #020202;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 21px;
+    font-family: 'Questrial';
+    margin-top: 20px;
+}
+
+button:hover {
+    background-color: #9b2020;
+}
+
+.pol {
+    margin-left: 100px;
+    text-decoration: none;
+    color: #0e0505;
+    font-family: 'Questrial';
+    font-size: 25px;
+}
+
+.gender-group{
+    display: flex;
+        font-family: 'Questrial';
+        font-size: 21px;
+        margin-top: 10px;
+}
+
+.gender-option input[type="radio"] {
+    margin: 0 -105px 0 0 ; /* top right bottom left - оставляем только небольшой отступ справа */
+}
+
+.footer{
+    margin-top: 110px;
+    height: 350px;
+    padding-top: 70px;
+    background-color: #3B3B3B;
+    position: relative;
+  }
+  
+  .fot{
+    width: 100%;
+    height: 100px;
+    background-color: #252525;
+  }
+  
+  .tg{
+    width: 70px;
+    margin-left: 460px;
+    margin-top: 10PX;
+  }
+  
+  .footertext{
+    color: #ffffff;
+    font-family: 'Playfair Display';
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: -60px;
+    margin-left: 600px;
+  }
+  .zayv1{
+    float: right;
+    font-family: 'Jura';
+    font-size: 18px;
+    border: 1px solid #AAA5A5;
+    background: transparent;
+    margin-top: -73px;
+    margin-right: 650px;
+    color: #ffffff;
+  }
+  
+  .zayv2{
+    width: 150px;
+    height: 43px;
+    float: right;
+    margin-top: -73px;
+    margin-right: 502px;
+    font-family: 'Anonymous Pro';
+    font-size: 16px;
+    color: #FFFFFF;
+    border: 1px solid #AAA5A5;
+    background-color: #626060;
+  }
+  
+          
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0 20px;
+    margin-top: 50px;
+  }
+  .footer-section {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 20px;
+    padding: 0 15px;
+  }
+  
+  
+  .footer-section h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #FFFFFF;
+    font-family: 'Forum';
+  }
+  .footer-section ul {
+    list-style: none;
+  }
+  
+  .footer-section ul li {
+    margin-bottom: 8px;
+  }
+  
+  .footer-section ul li a {
+    color: #FFFFFF;
+    font-family: 'Forum';
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 18px;
+  }
+  
+  .footer-section ul li a:hover {
+    color: #000;
+  }
+  
+  .footer-contact {
+    flex: 1;
+    min-width: 250px;
+  }
+  
+  .footer-contact p {
+    margin-bottom: 10px;
+    line-height: 1.5;
+    color: #FFFFFF;
+    font-family: 'Forum';
+    font-size: 18px;
+    margin-left: 120px;
+  }
+  
+          
+    .footer-contact a {
+      color: #FFFFFF;
+      font-family: 'Forum';
+      transition: color 0.3s;
+      font-size: 18px;      
+      text-decoration: none;
+    }
+    
+    .footer-contact a:hover {
+        text-decoration: underline;
+    }
+    
+    .divider {
+        width: 100%;
+        height: 1px;
+        background-color: #ddd;
+        margin: 20px 0;
+    }
