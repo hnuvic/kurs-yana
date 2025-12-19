@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style6.css">
+    <link rel="stylesheet" href="admin.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Adamina&family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Boldonse&family=Forum&family=Kaisei+Decol&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Questrial&display=swap"
+        rel="stylesheet">
+    <title>Админ-панель</title>
+</head>
+
+<body>
+    <div>
+        <div class="zav">
+            <a href="index.html"><img src="FIREWORK.png"></a>
+        </div>
+        <p class="podzav">сегодня и каждый день</p>
+        <div class="search"> <input type="text">
+            <img src="search.png" class="poisk">
+            <br>
+            <a href="profile.html"><img src="avatar.png" alt="" class="avatar"></a>
+            <a href="cart.html" class="cart-link">
+                <img src="bag.png" alt="" class="bag">
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+
+        <ul class="nav-list">
+            <li><a href="index5.html" class="list-item">НОВАЯ КОЛЛЕКЦИЯ </a></li>
+            <li><a href="index2.html" class="list-item">ЖЕНЩИНЫ</a></li>
+            <li><a href="index3.html" class="list-item">МУЖЧИНЫ</a></li>
+            <li><a href="index4.html" class="list-item">ДЕТИ</a></li>
+        </ul>
+
+        <div class="hesh">
+            <p>#HOPE ON THE STAGE</p>
+        </div>
+    </div>
+
+    <div class="admin-container">
+        <h1>АДМИН-ПАНЕЛЬ</h1>
+        <div class="admin-header">
+            <p class="users-count">Всего пользователей: <span id="usersCount">0</span></p>
+            <button onclick="loadUsers()" class="refresh-btn">ОБНОВИТЬ</button>
+            <a href="profile.html" class="back-link">← Вернуться в профиль</a>
+        </div>
+
+        <div class="users-table-container">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Имя</th>
+                        <th>Фамилия</th>
+                        <th>Телефон</th>
+                        <th>Email</th>
+                        <th>Пол</th>
+                        <th>Дата рождения</th>
+                        <th>Дата регистрации</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <tr>
+                        <td colspan="8" class="loading">Загрузка данных...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="fot">
+            <img src="line-md_telegram.png" class="tg">
+            <p class="footertext">Будьте в курсе наших
+                <br>акций и новостей
+            </p>
+        </div>
+
+        <div class="zayv"><input class="zayv1" type="email" id="email" pattern=".+@example\.com" placeholder="Ваш Email"
+                class="lol3" required />
+            <button onclick="showAlert()" class="zayv2">Подписаться </button>
+        </div>
+
+        <div class="footer-container">
+            <div class="footer-section">
+                <ul>
+                    <li><a href="#">Каталог</a></li>
+                </ul>
+                <ul>
+                    <li><a href="#">Sale</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Компания</h3>
+                <ul>
+                    <li><a href="#">О компании</a></li>
+                    <li><a href="#">Магазины-партнеры</a></li>
+                    <li><a href="#">Контакты</a></li>
+                    <li><a href="#">Политика конфиденциальности</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Покупателям</h3>
+                <ul>
+                    <li><a href="#">Доставка и оплата</a></li>
+                    <li><a href="#">Условия возврата</a></li>
+                    <li><a href="#">Присоединиться к Hope.club</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <p>8 (800) 700-85-49</p>
+                <p><a href="mailto:hope@bik.ru">hope@bik.ru</a></p>
+                <p>г. Санкт - Петербург, ул. Ивана Зубкова, 10</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showAlert() {
+            alert("Вы успешно подписались на рассылку!");
+        }
+
+        async function loadUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '<tr><td colspan="8" class="loading">Загрузка данных...</td></tr>';
+
+            try {
+                const res = await fetch('/api/users');
+                const result = await res.json();
+
+                if (result.success) {
+                    const users = result.users;
+                    document.getElementById('usersCount').textContent = users.length;
+
+                    if (users.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="8" class="no-data">Нет зарегистрированных пользователей</td></tr>';
+                        return;
+                    }
+
+                    tbody.innerHTML = users.map(user => `
+                        <tr>
+                            <td>${user.id}</td>
+                            <td>${user.firstname || 'Не указано'}</td>
+                            <td>${user.surname || 'Не указано'}</td>
+                            <td>${user.phone || 'Не указано'}</td>
+                            <td>${user.email || 'Не указано'}</td>
+                            <td>${user.gender === 'female' ? 'Женский' : user.gender === 'male' ? 'Мужской' : 'Не указано'}</td>
+                            <td>${user.birthdate ? new Date(user.birthdate).toLocaleDateString('ru-RU') : 'Не указано'}</td>
+                            <td>${user.registeredAt ? new Date(user.registeredAt).toLocaleDateString('ru-RU') : 'Не указано'}</td>
+                        </tr>
+                    `).join('');
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="8" class="error">Ошибка загрузки данных</td></tr>';
+                }
+            } catch (err) {
+                console.error('Ошибка загрузки пользователей:', err);
+                tbody.innerHTML = '<tr><td colspan="8" class="error">Не удалось подключиться к серверу</td></tr>';
+            }
+        }
+
+        // Загружаем пользователей при загрузке страницы
+        loadUsers();
+    </script>
+    <script src="cart.js"></script>
+    <script src="auth-check.js"></script>
+</body>
+
+</html>
+

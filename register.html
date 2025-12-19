@@ -48,7 +48,10 @@
             <img src="search.png" class="poisk">
             <br>
             <img src="avatar.png" alt="" class="avatar">
-            <img src="bag.png" alt="" class="bag">
+            <a href="cart.html" class="cart-link">
+                <img src="bag.png" alt="" class="bag">
+                <span class="cart-count">0</span>
+            </a>
         </div>
 
 
@@ -86,42 +89,42 @@
             <div class="create-line"></div>
         </div>
 
-        <form action="index.html" >
+        <form id="registerForm">
             <div class="form-group">
-                <input type="tel" placeholder="+7 000 000-00-00" required>
+                <input type="tel" name="phone" id="phone" placeholder="+7 000 000-00-00" required>
             </div>
 
             <div class="form-group">
-                <input class="em" type="email" placeholder="example@mail.ru" required>
+                <input class="em" type="email" name="email" id="email" placeholder="example@mail.ru" required>
             </div>
 
             <div class="form-group">
-                <input type="password" placeholder="пароль" required>
+                <input type="password" name="password" id="password" placeholder="пароль" required>
             </div>
 
             <div class="form-group">
-                <input type="password" placeholder="подтверждение пароля" required>
+                <input type="password" name="confirmPassword" id="confirmPassword" placeholder="подтверждение пароля" required>
             </div>
             <p class="pol">Пол</p>
             <div class="gender-group">
                 <label class="gender-option">
-                    <input type="radio" name="gender" value="female">Женский
+                    <input type="radio" name="gender" value="female" required>Женский
                 </label>
                 <label class="gender-option">
-                    <input type="radio" name="gender" value="male">Мужской
+                    <input type="radio" name="gender" value="male" required>Мужской
                 </label>
             </div>
 
             <div class="form-group">
-                <input type="text" placeholder="имя" required>
+                <input type="text" name="firstname" id="firstname" placeholder="имя" required>
             </div>
 
             <div class="form-group">
-                <input type="text" placeholder="фамилия" required>
+                <input type="text" name="surname" id="surname" placeholder="фамилия" required>
             </div>
 
             <div class="form-group">
-                <input type="date" placeholder="дата рождения" required>
+                <input type="date" name="birthdate" id="birthdate" placeholder="дата рождения" required>
             </div>
 
             <button type="submit">РЕГИСТРАЦИЯ</button>
@@ -179,6 +182,46 @@
             </div>
         </div>
     </div>
+
+    <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData);
+
+      if (data.password !== data.confirmPassword) {
+        alert('Пароли не совпадают!');
+        return;
+      }
+
+      delete data.confirmPassword;
+
+      try {
+        const res = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        const result = await res.json();
+        
+        if (result.success) {
+          alert('Регистрация успешна!');
+          // Сохраняем ID пользователя в localStorage
+          localStorage.setItem('userId', result.userId);
+          // Перенаправляем на страницу профиля
+          window.location.href = 'profile.html';
+        } else {
+          alert(result.message || 'Ошибка регистрации');
+        }
+      } catch (err) {
+        alert('Не удалось подключиться к серверу');
+        console.error(err);
+      }
+    });
+  </script>
+    <script src="cart.js"></script>
+    <script src="auth-check.js"></script>
 </body>
 
 </html>

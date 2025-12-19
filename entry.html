@@ -48,7 +48,10 @@
             <img src="search.png" class="poisk">
             <br>
             <img src="avatar.png" alt="" class="avatar">
-            <img src="bag.png" alt="" class="bag">
+            <a href="cart.html" class="cart-link">
+                <img src="bag.png" alt="" class="bag">
+                <span class="cart-count">0</span>
+            </a>
         </div>
 
 
@@ -86,13 +89,13 @@
             <div class="create-line"></div>
         </div>
 
-        <form action="index.html" >
+        <form id="loginForm">
             <div class="form-group">
-                <input type="tel" placeholder="+7 000 000-00-00" required>
+                <input type="text" name="phone" id="loginPhone" placeholder="Телефон или Email" required>
             </div>
 
             <div class="form-group1">
-                <input type="password" placeholder="пароль" required>
+                <input type="password" name="password" id="loginPassword" placeholder="пароль" required>
             </div>
 
             <button type="submit">ВХОД</button>
@@ -150,6 +153,40 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await res.json();
+                
+                if (result.success) {
+                    alert('Вход выполнен успешно!');
+                    // Сохраняем данные пользователя
+                    localStorage.setItem('userId', result.user.id);
+                    localStorage.setItem('userData', JSON.stringify(result.user));
+                    // Перенаправляем на страницу профиля
+                    window.location.href = 'profile.html';
+                } else {
+                    alert(result.message || 'Ошибка входа');
+                }
+            } catch (err) {
+                alert('Не удалось подключиться к серверу');
+                console.error(err);
+            }
+        });
+    </script>
+    <script src="cart.js"></script>
+    <script src="auth-check.js"></script>
 </body>
 
 </html>

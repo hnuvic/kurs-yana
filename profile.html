@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style6.css">
+    <link rel="stylesheet" href="profile.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Adamina&family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Boldonse&family=Forum&family=Kaisei+Decol&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Questrial&display=swap"
+        rel="stylesheet">
+    <title>Личный кабинет</title>
+</head>
+
+<body>
+    <div>
+        <div class="zav">
+            <a href="index.html"><img src="FIREWORK.png"></a>
+        </div>
+        <p class="podzav">сегодня и каждый день</p>
+        <div class="search"> <input type="text">
+            <img src="search.png" class="poisk">
+            <br>
+            <a href="profile.html"><img src="avatar.png" alt="" class="avatar"></a>
+            <a href="cart.html" class="cart-link">
+                <img src="bag.png" alt="" class="bag">
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+
+        <ul class="nav-list">
+            <li><a href="index5.html" class="list-item">НОВАЯ КОЛЛЕКЦИЯ </a></li>
+            <li><a href="index2.html" class="list-item">ЖЕНЩИНЫ</a></li>
+            <li><a href="index3.html" class="list-item">МУЖЧИНЫ</a></li>
+            <li><a href="index4.html" class="list-item">ДЕТИ</a></li>
+        </ul>
+
+        <div class="hesh">
+            <p>#HOPE ON THE STAGE</p>
+        </div>
+    </div>
+
+    <div class="profile-container">
+        <h1>ЛИЧНЫЙ КАБИНЕТ</h1>
+        
+        <div class="profile-content" id="profileContent">
+            <div class="loading">Загрузка данных...</div>
+        </div>
+
+        <div class="profile-actions">
+            <button onclick="logout()" class="logout-btn">ВЫЙТИ</button>
+            <a href="admin.html" class="admin-link">Админ-панель</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="fot">
+            <img src="line-md_telegram.png" class="tg">
+            <p class="footertext">Будьте в курсе наших
+                <br>акций и новостей
+            </p>
+        </div>
+
+        <div class="zayv"><input class="zayv1" type="email" id="email" pattern=".+@example\.com" placeholder="Ваш Email"
+                class="lol3" required />
+            <button onclick="showAlert()" class="zayv2">Подписаться </button>
+        </div>
+
+        <div class="footer-container">
+            <div class="footer-section">
+                <ul>
+                    <li><a href="#">Каталог</a></li>
+                </ul>
+                <ul>
+                    <li><a href="#">Sale</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Компания</h3>
+                <ul>
+                    <li><a href="#">О компании</a></li>
+                    <li><a href="#">Магазины-партнеры</a></li>
+                    <li><a href="#">Контакты</a></li>
+                    <li><a href="#">Политика конфиденциальности</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Покупателям</h3>
+                <ul>
+                    <li><a href="#">Доставка и оплата</a></li>
+                    <li><a href="#">Условия возврата</a></li>
+                    <li><a href="#">Присоединиться к Hope.club</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <p>8 (800) 700-85-49</p>
+                <p><a href="mailto:hope@bik.ru">hope@bik.ru</a></p>
+                <p>г. Санкт - Петербург, ул. Ивана Зубкова, 10</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showAlert() {
+            alert("Вы успешно подписались на рассылку!");
+        }
+
+        async function loadProfile() {
+            const userId = localStorage.getItem('userId');
+            const userData = localStorage.getItem('userData');
+
+            if (!userId) {
+                window.location.href = 'entry.html';
+                return;
+            }
+
+            // Показываем данные из localStorage, если есть
+            if (userData) {
+                displayProfile(JSON.parse(userData));
+            }
+
+            // Загружаем актуальные данные с сервера
+            try {
+                const res = await fetch(`/api/user/${userId}`);
+                const result = await res.json();
+                
+                if (result.success) {
+                    displayProfile(result.user);
+                    localStorage.setItem('userData', JSON.stringify(result.user));
+                } else {
+                    document.getElementById('profileContent').innerHTML = 
+                        '<div class="error">Ошибка загрузки данных пользователя</div>';
+                }
+            } catch (err) {
+                console.error('Ошибка загрузки профиля:', err);
+                if (userData) {
+                    displayProfile(JSON.parse(userData));
+                } else {
+                    document.getElementById('profileContent').innerHTML = 
+                        '<div class="error">Не удалось подключиться к серверу</div>';
+                }
+            }
+        }
+
+        function displayProfile(user) {
+            const content = `
+                <div class="profile-info">
+                    <div class="info-item">
+                        <span class="label">Имя:</span>
+                        <span class="value">${user.firstname || 'Не указано'}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Фамилия:</span>
+                        <span class="value">${user.surname || 'Не указано'}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Телефон:</span>
+                        <span class="value">${user.phone || 'Не указано'}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Email:</span>
+                        <span class="value">${user.email || 'Не указано'}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Пол:</span>
+                        <span class="value">${user.gender === 'female' ? 'Женский' : user.gender === 'male' ? 'Мужской' : 'Не указано'}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Дата рождения:</span>
+                        <span class="value">${user.birthdate ? new Date(user.birthdate).toLocaleDateString('ru-RU') : 'Не указано'}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Дата регистрации:</span>
+                        <span class="value">${user.registeredAt ? new Date(user.registeredAt).toLocaleDateString('ru-RU') : 'Не указано'}</span>
+                    </div>
+                </div>
+            `;
+            document.getElementById('profileContent').innerHTML = content;
+        }
+
+        function logout() {
+            localStorage.removeItem('userId');
+            localStorage.removeItem('userData');
+            window.location.href = 'index.html';
+        }
+
+        // Загружаем профиль при загрузке страницы
+        loadProfile();
+    </script>
+    <script src="cart.js"></script>
+    <script src="auth-check.js"></script>
+</body>
+
+</html>
+

@@ -1,0 +1,191 @@
+.cart-link {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #BF4B44;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    font-family: 'Questrial';
+}
+
+.profile-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border: 2px solid #AAA5A5;
+    border-radius: 8px;
+}
+
+.profile-container h1 {
+    text-align: center;
+    font-family: 'Playfair Display';
+    font-size: 35px;
+    margin-bottom: 30px;
+    color: #000;
+}
+
+.profile-content {
+    margin: 30px 0;
+}
+
+.loading {
+    text-align: center;
+    font-family: 'Questrial';
+    font-size: 18px;
+    color: #666;
+    padding: 20px;
+}
+
+.error {
+    text-align: center;
+    font-family: 'Questrial';
+    font-size: 18px;
+    color: #BF4B44;
+    padding: 20px;
+    background-color: #ffe6e6;
+    border-radius: 4px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    border-left: 4px solid #BF4B44;
+}
+
+.info-item .label {
+    font-family: 'Questrial';
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.info-item .value {
+    font-family: 'Questrial';
+    font-size: 18px;
+    color: #666;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.logout-btn {
+    padding: 12px 30px;
+    background-color: #BF4B44;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Questrial';
+    transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #9b2020;
+}
+
+.admin-link {
+    padding: 12px 30px;
+    background-color: #6e5554;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: 'Questrial';
+    transition: background-color 0.3s ease;
+}
+
+.admin-link:hover {
+    background-color: #443736;
+}
+
+/* Адаптив для планшетов */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .profile-container {
+        max-width: 90%;
+        padding: 20px;
+    }
+
+    .profile-container h1 {
+        font-size: 28px;
+    }
+
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 767px) {
+    .profile-container {
+        max-width: 95%;
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .profile-container h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .info-item .label,
+    .info-item .value {
+        font-size: 16px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .logout-btn,
+    .admin-link {
+        width: 100%;
+        text-align: center;
+    }
+}
+

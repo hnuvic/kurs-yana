@@ -53,6 +53,29 @@ input:focus {
   top: 8px;
 }
 
+.cart-link {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #BF4B44;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  font-family: 'Questrial';
+}
+
 .nav-list {
   display: flex;
   justify-content: center;
@@ -720,5 +743,162 @@ section {
 
   .nav-list {
     gap: 30px;
+  }
+}
+
+/* ==================== */
+/* АДАПТИВ ДЛЯ МОБИЛЬНЫХ (до 767px) */
+/* ==================== */
+@media (max-width: 767px) {
+  .zav img {
+    width: 150px;
+  }
+
+  .podzav {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+
+  .search {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  input {
+    width: 200px;
+    font-size: 16px;
+    padding: 8px;
+  }
+
+  .poisk {
+    width: 20px;
+    right: 30px;
+    top: 8px;
+  }
+
+  .avatar {
+    position: relative;
+    right: 0;
+    top: 0;
+    width: 30px;
+    margin: 0 10px;
+  }
+
+  .bag {
+    position: relative;
+    right: 0;
+    top: 0;
+    width: 35px;
+    margin: 0 10px;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+    align-items: center;
+  }
+
+  .list-item {
+    font-size: 18px;
+  }
+
+  .hesh {
+    width: 100%;
+    max-width: 250px;
+    height: 40px;
+    font-size: 14px;
+    margin: 10px auto;
+    padding-top: 10px;
+  }
+
+  .baner2 {
+    width: 100%;
+    height: auto;
+  }
+
+  .baner3 {
+    width: 100%;
+    height: auto;
+  }
+
+  .marquee-text,
+  .marquee-text1 {
+    font-size: 16px;
+  }
+
+  .marquee {
+    padding: 15px 0;
+  }
+
+  .footer {
+    height: auto;
+    padding: 30px 15px;
+  }
+
+  .fot {
+    height: auto;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .tg {
+    width: 50px;
+    margin: 10px auto;
+  }
+
+  .footertext {
+    margin: 10px auto;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .zayv {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .zayv1 {
+    float: none;
+    width: 90%;
+    max-width: 300px;
+    margin: 0;
+    padding: 10px;
+  }
+
+  .zayv2 {
+    float: none;
+    width: 90%;
+    max-width: 300px;
+    margin: 0;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    padding: 20px 15px;
+    margin-top: 20px;
+  }
+
+  .footer-section {
+    width: 100%;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .footer-contact {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer-contact p {
+    margin-left: 0;
+    font-size: 16px;
   }
 }

@@ -37,25 +37,20 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-    // Функция для выбора цвета
     function setActive(element) {
-        // Убираем активный класс у всех квадратов в этом контейнере
         const container = element.parentElement;
         container.querySelectorAll('.square').forEach(sq => {
             sq.classList.remove('active');
         });
-        // Добавляем активный класс только выбранному
         element.classList.add('active');
     }
 
-    // Обработчики для всех товаров
     document.querySelectorAll('.tovar1, .tovar2').forEach(tovar => {
         const addToCartBtn = tovar.querySelector('.add-to-cart');
         const sizeSelector = tovar.querySelector('.size-selector');
         const sizeButtons = tovar.querySelectorAll('.size-btn');
         const colorSquares = tovar.querySelectorAll('.square');
         
-        // Инициализация выбора цвета
         colorSquares.forEach(square => {
             square.addEventListener('click', function() {
                 setActive(this);
@@ -94,13 +89,41 @@
                 addToCartBtn.style.display = 'block';
                 addToCartBtn.style.backgroundColor = '#4CAF50';
                 
-                // Здесь можно добавить товар в корзину
-                console.log('Добавлено в корзину:', {
-                    name: productName,
-                    price: price,
-                    color: selectedColor ? selectedColor.classList[1].replace(/red|green|blue/, '') : 'не выбран',
-                    size: selectedSize
-                });
+                // Добавляем товар в корзину
+                const productImageEl = tovar.querySelector('.photo');
+                let productImage = '';
+                if (productImageEl) {
+                    // Получаем только имя файла из src
+                    const src = productImageEl.src || productImageEl.getAttribute('src');
+                    productImage = src.includes('/') ? src.split('/').pop() : src;
+                }
+                const colorName = selectedColor ? getColorName(selectedColor) : 'Не указан';
+                
+                // Проверяем доступность функции addToCart
+                if (typeof window.addToCart === 'function') {
+                    window.addToCart({
+                        id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
+                        name: productName,
+                        price: price,
+                        image: productImage,
+                        size: selectedSize,
+                        color: colorName,
+                        button: addToCartBtn
+                    });
+                } else if (typeof addToCart === 'function') {
+                    addToCart({
+                        id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
+                        name: productName,
+                        price: price,
+                        image: productImage,
+                        size: selectedSize,
+                        color: colorName,
+                        button: addToCartBtn
+                    });
+                } else {
+                    console.error('Функция addToCart не найдена. Убедитесь, что cart.js загружен.');
+                    alert('Ошибка: функция добавления в корзину недоступна. Пожалуйста, обновите страницу.');
+                }
             });
         });
     });
@@ -121,6 +144,26 @@
     });
 });
     </script>
+    <script>
+        // Функция для получения названия цвета
+        function getColorName(colorElement) {
+            const classes = Array.from(colorElement.classList);
+            const colorClass = classes.find(cls => cls !== 'square' && cls !== 'active');
+            if (!colorClass) return 'Не указан';
+            
+            // Маппинг классов на названия цветов (можно расширить)
+            const colorMap = {
+                'red': 'Красный', 'red1': 'Серый', 'red2': 'Коричневый', 'red3': 'Кремовый',
+                'red4': 'Бежевый', 'red5': 'Светло-бежевый', 'red6': 'Светло-серый', 'red7': 'Серый',
+                'green': 'Зеленый', 'green1': 'Черный', 'green2': 'Голубой', 'green3': 'Темно-синий',
+                'green4': 'Красный', 'green5': 'Коричневый', 'green6': 'Темно-синий', 'green7': 'Светло-зеленый',
+                'blue': 'Бежевый', 'blue1': 'Зеленый', 'blue2': 'Розовый', 'blue3': 'Темно-коричневый',
+                'blue4': 'Зеленый', 'blue5': 'Фиолетовый', 'blue6': 'Зеленый', 'blue7': 'Оранжевый'
+            };
+            
+            return colorMap[colorClass] || colorClass;
+        }
+    </script>
     <title>Document</title>
 </head>
 
@@ -135,7 +178,10 @@
             <img src="search.png" class="poisk">
             <br>
             <a href="entry.html"><img src="avatar.png" alt="" class="avatar"></a>
-            <img src="bag.png" alt="" class="bag">
+            <a href="cart.html" class="cart-link">
+                <img src="bag.png" alt="" class="bag">
+                <span class="cart-count">0</span>
+            </a>
         </div>
 
 
@@ -390,7 +436,8 @@
             </div>
         </div>
     </div>
-
+    <script src="cart.js"></script>
+    <script src="auth-check.js"></script>
 </body>
 
 </html>

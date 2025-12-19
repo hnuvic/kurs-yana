@@ -1,0 +1,24 @@
+[
+  {
+    "id": "1765745026563",
+    "phone": "89613554063",
+    "email": "jakozina@yandex.ru",
+    "password": "123",
+    "gender": "female",
+    "firstname": "яна",
+    "surname": "коз",
+    "birthdate": "2025-12-24",
+    "registeredAt": "2025-12-14T20:43:46.563Z"
+  },
+  {
+    "id": "1766079914357",
+    "phone": "+79613554063",
+    "email": "yandjdkdk@gmail.com",
+    "password": "321",
+    "gender": "female",
+    "firstname": "Глеб",
+    "surname": "Козин",
+    "birthdate": "2026-01-03",
+    "registeredAt": "2025-12-18T17:45:14.357Z"
+  }
+]
